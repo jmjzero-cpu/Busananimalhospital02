@@ -1,0 +1,1221 @@
+/* 변수 및 공통 레이아웃 구조 */
+:root {
+    --main-color: #303547;
+    --sub-color: #435664;
+    --point-color: #F59B1A;
+    --bg-yellow: #F59B1A;
+    --icon-yellow: #FDCF72;
+}
+
+.inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section { padding: 100px 0; }
+
+/* 공통 타이틀 스타일 */
+.section-title { margin-bottom: 50px; }
+.section-title .sub { font-size: 14px; font-weight: 700; color: var(--point-color); letter-spacing: 2px; margin-bottom: 10px; }
+.section-title h3 { font-size: 32px; font-weight: 700; color: var(--main-color); line-height: 1.3; }
+.section-title h3 span { color: var(--point-color); }
+.section-title .desc { font-size: 16px; color: var(--sub-color); margin-top: 15px; }
+.text-center { text-align: center; }
+
+/* --- 버튼 공통 모듈 (라인데코 및 아이콘 분기) --- */
+.btn-yellow {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--bg-yellow);
+    color: #fff;
+    padding: 12px 35px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+/* [수정] 버튼 안에 arrow_icon_w01.png 흰색 화살표 이미지 적용 및 정렬 정밀 수정 */
+.btn-yellow::after {
+    content: ''; 
+    display: inline-block; 
+    width: 16px; 
+    height: 16px;
+    background: url('../images/arrow_icon_w01.png') no-repeat center/contain; 
+    margin-left: 10px;
+}
+
+.btn-round-white {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: var(--main-color);
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+.btn-round-white::after {
+    content: ''; display: inline-block; width: 16px; height: 16px;
+    background: url('../images/arrow_icon_b02.png') no-repeat center/contain; margin-left: 10px;
+}
+
+.btn-round-yellow {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--bg-yellow);
+    color: #fff;
+    padding: 10px 25px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+.btn-round-yellow::after {
+    content: ''; display: inline-block; width: 14px; height: 50px;
+    background: url('../images/arrow_icon_w01.png') no-repeat center/contain; margin-left: 8px;
+}
+
+/* --- 헤더 영역 (앱솔루트 피스 및 드롭다운 고정구조) --- */
+#header {
+    position: absolute; top: 0; left: 0; width: 100%; z-index: 1000;
+    background-color: rgba(255,255,255,0.95); border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+/* [수정] 우측 버튼이 사라짐에 따라 내비게이션 배열이 쏠리지 않도록 양끝 정렬 유지 */
+#header .inner { display: flex; align-items: center; justify-content: space-between; height: 90px; position: relative; }
+#header .logo img { height: 45px; }
+
+.gnb > ul { display: flex; gap: 50px; }
+.gnb > ul > li { position: relative; height: 90px; line-height: 90px; }
+.gnb > ul > li > a { font-size: 18px; font-weight: 700; color: var(--main-color); display: block; }
+.gnb > ul > li:hover > a { color: var(--point-color); }
+
+/* 서브메뉴(Depth2) 마우스 오버 드롭다운 구조 */
+.gnb .depth2 {
+    position: absolute; top: 90px; left: 50%; transform: translateX(-50%);
+    background: #fff; width: 160px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-radius: 0 0 8px 8px; padding: 15px 0; display: none; line-height: normal; z-index: 1010;
+}
+.gnb .depth2 li a {
+    display: block; padding: 10px 20px; font-size: 15px; color: var(--sub-color); text-align: center; transition: all 0.2s;
+}
+.gnb .depth2 li a:hover { background-color: #f8f9fa; color: var(--point-color); font-weight: 600; }
+
+.m-gnb-trigger { display: none; }
+
+
+
+
+
+/* --- 메인 비주얼 전체 구조 고정 --- */
+.main-visual { 
+    position: relative; 
+    height: 840px;      /* 원래 피그마 높이(840px) 그대로 유지합니다 */
+    padding: 0; 
+    overflow: hidden; 
+    margin-top: 85px;  /* [핵심] 상단 메뉴바 높이만큼 메인을 아래로 밀어내서 겹침을 방지합니다! */
+}
+
+.main-visual .visual-bg { 
+    position: absolute; /* 사라지지 않게 유령(absolute) 기능을 다시 켭니다 */
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background-repeat: no-repeat; 
+    background-position: center; 
+    background-size: cover; 
+    z-index: 1; 
+}
+
+/* inner 컨테이너를 기준으로 버튼의 절대 위치를 잡습니다 */
+.main-visual .inner { 
+    position: relative; 
+    z-index: 2; 
+    width: 100%; 
+    max-width: 1200px; 
+    height: 100%;       /* 세로 높이를 부모인 840px과 동기화 */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ---메인 비주얼 전용 진료예약 버튼 위치 정밀 세팅 --- */
+.btn-main-res {
+    position: absolute;
+    /* [위치 조정 핵심 변수] */
+    bottom: 120px;       /* 배너 바닥에서부터 위로 120px 띄우기 (시안 보며 이 숫자를 늘리거나 줄이세요) */
+    left: 20px;          /* inner 영역의 왼쪽 시작점 정렬 (피그마 텍스트 라인과 일치) */
+    
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--bg-yellow);
+    color: #fff;
+    padding: 14px 40px;  /* 피그마 시안 비율에 맞춘 넓은 여백 */
+    border-radius: 25px; /* 알약 형태의 둥근 테두리 */
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* 버튼 우측 흰색 화살표 아이콘 */
+.btn-main-res::after {
+    content: ''; 
+    display: inline-block; 
+    width: 14px; 
+    height: 14px; 
+    background: url('../images/arrow_icon_w01.png') no-repeat center/contain; 
+    margin-left: 12px;
+}
+
+/* 버튼 마우스 오버 효과 (선택 사항) */
+.btn-main-res:hover {
+    background-color: #e08b12; /* 마우스 올렸을 때 살짝 어두워지는 효과 */
+}
+
+
+
+
+
+
+/* --- 대표원장 소개 --- */
+.main-doctor { 
+    position: relative;
+    background-color: #fcfcfd; 
+    padding: 100px 0 0 0;
+    overflow: hidden;
+}
+
+.main-doctor .inner { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; /* 양 끝 정렬 */
+    gap: 40px; /* 양쪽 콘텐츠 사이의 최소 가이드라인 간격 */
+}
+
+/* 왼쪽 텍스트 영역 가로사이즈 고정 */
+.main-doctor .doc-info { 
+    flex: 0 0 550px; /* 텍스트 너비를 약 550px로 컴팩트하게 고정하여 시안의 비율을 유지합니다 */
+}
+
+.main-doctor .doc-info h3 { 
+    font-size: 36px; /* 시안에 맞춰 타이틀 크기 확대 */
+    color: var(--main-color); 
+    font-weight: 700; 
+    letter-spacing: -1px;
+    margin-bottom: 40px; /* 타이틀과 본문 사이 간격 확대 */
+}
+
+/* [핵심 수정] 시안처럼 시원하고 깔끔한 문단 간격 조절 */
+.main-doctor .doc-info .desc { 
+    color: var(--sub-color); 
+    font-size: 16px; 
+    line-height: 1.85; /* 줄간격을 넉넉히 주어 가독성을 높입니다 */
+    margin-bottom: 50px; /* 설명글과 하단 버튼 사이 여백 */
+    letter-spacing: -0.5px;
+}
+
+/* [핵심 수정] 오른쪽 프로필 이미지 870*700 영역 세팅 */
+.main-doctor .doc-img { 
+    flex: 0 0 870px; /* 부모 영역을 정확히 870px로 설정 */
+    height: 700px;   /* 세로 높이 700px 설정 */
+    text-align: right; 
+    display: flex;
+    align-items: flex-end; /* 대표원장 사인이 아래쪽에 위치하므로 바닥 정렬 */
+    justify-content: flex-end;
+}
+
+.main-doctor .doc-img img { 
+    max-width: none; /* [주의] 기존 450px 제한을 반드시 해제해야 합니다 */
+    width: 870px;    /* 피그마 가이드라인 크기 그대로 동기화 */
+    height: 700px;   /* 세로 높이 고정 */
+    object-fit: cover; /* 이미지 비율이 깨지거나 찌그러지지 않게 방지 */
+    object-position: bottom;
+}
+
+
+
+
+
+
+/* --- 타이틀 영역 스타일 보정 --- */
+.main-pet-center .section-title { margin-bottom: 50px; }
+.main-pet-center .section-title h3 { font-size: 32px; font-weight: 800; color: var(--main-color); margin-bottom: 12px; }
+.main-pet-center .section-title .desc { font-size: 15px; color: #777; line-height: 1.5; }
+
+/* --- 반려동물 센터 (카드 영역) --- */
+.main-pet-center .center-cards { 
+    display: flex; 
+    gap: 30px; 
+}
+
+.main-pet-center .card {
+    flex: 1; 
+    background-color: #FDCF72; /* [수정] 시안의 진한 주황/노란색 배경톤 적용 */
+    background-color: #ffe8b5; /* 시안 톤에 부합하는 부드러운 옐로우 베이스 */
+    border-radius: 24px;       /* 둥근 모서리 반경 확대 */
+    padding: 50px 45px 35px 55px; /* 시안처럼 왼쪽 여백을 넓게 준 레이아웃 */
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between; /* 상단 내용과 하단 버튼을 양끝 분리 */
+    min-height: 340px; 
+}
+
+/* 카드 상단 내용 구조 */
+.main-pet-center .card .card-main-content { width: 100%; }
+
+.main-pet-center .card .card-title { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    margin-bottom: 30px; 
+}
+.main-pet-center .card .card-title .icon { 
+    width: 54px; 
+    height: 54px; 
+    object-fit: contain;
+}
+.main-pet-center .card .card-title h4 { 
+    font-size: 26px; 
+    font-weight: 700; 
+    color: var(--main-color); 
+    letter-spacing: -0.5px;
+}
+
+/* 리스트 스타일 정밀 제어 */
+.main-pet-center .card ul { width: 100%; }
+.main-pet-center .card ul li { 
+    font-size: 16px; 
+    font-weight: 500;
+    color: var(--main-color); 
+    margin-bottom: 14px; 
+    line-height: 1.4;
+    list-style: none; /* [수정] 중복 불릿 방지를 위해 기본 점 삭제 */
+}
+
+/* [핵심 수정] 버튼을 무조건 카드의 우측 바닥으로 밀어내는 푸터 설정 */
+.main-pet-center .card .card-footer {
+    display: flex;
+    justify-content: flex-end; /* 오른쪽 끝 정렬 */
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* [핵심 수정] 카드 전용 자세히 보기 버튼 스타일 */
+.btn-card-more {
+    display: inline-flex;
+    align-items: center;
+    background-color: #E89519; /* 시안의 짙은 오렌지/황토색 버튼 배경 */
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 20px;       /* 알약 모양 둥근 테두리 */
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+/* 버튼 우측 흰색 화살표 아이콘 매칭 */
+.btn-card-more::after {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background: url('../images/arrow_icon_w01.png') no-repeat center/contain;
+    margin-left: 8px;
+}
+
+/* 마우스 호버 효과 */
+.btn-card-more:hover {
+    background-color: #cb7f10;
+}
+
+
+
+
+
+
+/* --- 의료장비 슬라이더 영역 --- */
+
+.main-equipments .section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.main-equipments .section-title .sub {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--point-color);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    text-transform: uppercase; /* 대소문자 일치 강제 */
+}
+.main-equipments .section-title h3 {
+    font-size: 34px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+}
+.main-equipments .section-title .desc {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Swiper 슬라이더 작동을 위한 필수 구조 보정
+   -------------------------------------------------------------------------- */
+.main-equipments .slider-container { 
+    position: relative; 
+    max-width: 1200px; /* 내부 컨텐츠 최대 넓이 제한 */
+    margin: 0 auto; 
+    padding: 0 80px;   /* 좌우 화살표 버튼이 들어갈 완벽한 여백 확보 */
+    box-sizing: border-box;
+}
+
+/* Swiper 슬라이더 본체 크기 및 넘침 숨김 처리 */
+.main-equipments .equipment-swiper {
+    width: 100%;
+    position: relative;
+    overflow: hidden; 
+}
+
+/* 슬라이드 가로 한 줄 나열 (Swiper 필수) */
+.main-equipments .equipment-swiper .swiper-wrapper {
+    display: flex;
+    flex-direction: row;
+    box-sizing: content-box;
+}
+
+/* 개별 슬라이드 크기 유연화 (Swiper 필수) */
+.main-equipments .equipment-swiper .swiper-slide {
+    flex-shrink: 0;
+    height: auto;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   슬라이드 내부 아이템 상세 디자인
+   -------------------------------------------------------------------------- */
+.main-equipments .slide-item { 
+    text-align: center; 
+    width: 100%;
+}
+
+/* [핵심] 이미지만 감싸는 흰색 라운드 박스 */
+.main-equipments .slide-item .img-box { 
+    background: #ffffff; 
+    height: 300px;       /* 이미지들이 정렬될 고정 세로폭 */
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    border-radius: 16px; /* 부드러운 라운드 값 */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04); /* 시안의 은은한 그림자 */
+    margin-bottom: 25px; /* 하단 텍스트 박스와의 명확한 간격 */
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* 원본 비율을 깨지 않고 박스 내부에 가두는 이미지 최적화 */
+.main-equipments .slide-item .img-box img { 
+    max-width: 100%;
+    max-height: 100%; 
+    object-fit: contain; 
+}
+
+/* 하단 텍스트 정보 스타일링 */
+.main-equipments .slide-item .txt-box {
+    padding: 0 5px;
+    text-align: left; /* 전체적인 좌측 정렬 */
+}
+.main-equipments .slide-item h4 { 
+    font-size: 20px; 
+    font-weight: 700; 
+    color: #222; 
+    margin-bottom: 6px; 
+    letter-spacing: -0.5px;
+}
+.main-equipments .slide-item h5 { 
+    font-size: 14px; 
+    color: #999; 
+    font-weight: 500; 
+    margin-bottom: 16px; 
+}
+.main-equipments .slide-item p { 
+    font-size: 14px; 
+    color: #666; 
+    line-height: 1.6; 
+    word-break: keep-all; /* 한글 단어가 끊기지 않게 가독성 보정 */
+}
+
+/* --------------------------------------------------------------------------
+   좌우 내비게이션 화살표 버튼 위치 최적화
+   -------------------------------------------------------------------------- */
+.main-equipments .slide-btn {
+    position: absolute; 
+    /* 상단 타이틀 높이를 제외하고 흰색 이미지 박스(300px)의 정중앙에 정확히 위치 */
+    top: 150px; 
+    transform: translateY(-50%); 
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+.main-equipments .slide-btn:hover { 
+    opacity: 0.7; 
+    transform: translateY(-50%) scale(1.05); /* 마우스 오버 시 가벼운 피드백 */
+}
+.main-equipments .slide-btn img { 
+    width: 50px; 
+    height: 50px; 
+    object-fit: contain;
+}
+
+/* 좌측, 우측 버튼을 컨테이너 양 끝에 밀착 여백 배치 */
+.main-equipments .slide-btn.btn-prev { left: 15px; }
+.main-equipments .slide-btn.btn-next { right: 15px; }
+
+
+
+
+
+
+
+/* ==========================================================================
+   전문 진료 센터 영역 (main-specialities) - 피그마 100% 매칭
+   ========================================================================== */
+
+.main-specialities {
+    padding: 120px 0;
+    background-color: #ffffff; /* 시안처럼 깨끗한 흰색 배경 */
+}
+
+/* 타이틀 정렬 */
+.main-specialities .section-title {
+    margin-bottom: 80px;
+}
+.main-specialities .section-title .sub {
+    font-size: 24px;
+    font-weight: 800;
+    color: #F59B1A;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+.main-specialities .section-title h3 {
+    font-size: 34px;
+    font-weight: 700;
+    color: #222;
+}
+.main-specialities .section-title h3 span {
+    font-weight: 400;
+    color: #666;
+    font-size: 28px;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+/* --------------------------------------------------------------------------
+   레이아웃 그리드 (세로 배치용 구조 변경)
+   -------------------------------------------------------------------------- */
+.main-specialities .special-grid {
+    display: flex;
+    flex-direction: column; /* 카드를 세로로 한 줄씩 나열 */
+    gap: 80px;              /* 카드와 카드 사이의 넉넉한 세로 여백 */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 개별 컨텐츠 박스 (배경, 테두리, 그림자 완전 제거) */
+.main-specialities .special-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: none;       /* 배경 제거 */
+    border: none;           /* 테두리 제거 */
+    border-radius: 0;
+    box-shadow: none;       /* 그림자 제거 */
+    overflow: visible;
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   [핵심 수정을 통한 지그재그 배치] 
+   2번째, 4번째 박스는 이미지와 텍스트의 좌우 위치를 반대로 뒤집음
+   -------------------------------------------------------------------------- */
+.main-specialities .special-box:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+/* --------------------------------------------------------------------------
+   이미지 영역 (라운드 및 크기 보정)
+   -------------------------------------------------------------------------- */
+.main-specialities .special-box .img-box {
+  width: calc(50% - 20px);
+  height: 380px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border-radius: 0;   /* 시안 특유의 부드럽고 큰 라운드 값 적용 */
+}
+
+.main-specialities .special-box:nth-child(odd) .img-box{border-radius: 0 0 0 100px;}
+.main-specialities .special-box:nth-child(even) .img-box{border-radius: 0 0 100px 0;}
+
+
+.main-specialities .special-box .img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* --------------------------------------------------------------------------
+   텍스트 영역
+   -------------------------------------------------------------------------- */
+.main-specialities .special-box .txt-box {
+    width: calc(50% - 20px);     
+    padding: 0;          
+    text-align: left;
+}
+
+/* 홀수 번째(1,3번) 텍스트는 이미지 오른쪽에 배치되므로 왼쪽 정렬 */
+.main-specialities .special-box:nth-child(odd) .txt-box {
+    text-align: left;
+}
+/* 짝수 번째(2,4번) 텍스트는 이미지 왼쪽에 배치되므로 오른쪽 정렬 보정 */
+.main-specialities .special-box:nth-child(even) .txt-box {
+    text-align: left;     /* 시안 기준 전체 왼쪽 정렬 유지 원할 시 그대로 유지 */
+}
+
+.main-specialities .special-box .txt-box h4 {
+    font-size: 28px;      /* 시안에 맞춰 굵고 시원하게 크기 키움 */
+    font-weight: 700;
+    color: #303547;          /* 혹은 var(--main-color) */
+    margin-bottom: 20px;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+.main-specialities .special-box .txt-box p {
+    font-size: 18px;
+    color: #435664;          /* 혹은 var(--sub-color) */
+    line-height: 1.7;
+    word-break: keep-all;
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   커뮤니티 영역 (main-community)
+   ========================================================================== */
+.main-community {
+    padding: 100px 0;
+    background-color: #ffffff;
+}
+
+/* 타이틀 정렬 */
+.main-community .section-title {
+    margin-bottom: 50px;
+}
+.main-community .section-title .sub {
+    font-size: 16px;
+    font-weight: 700;
+    color: #F59B1A;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+.main-community .section-title h3 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 12px;
+}
+.main-community .section-title .desc {
+    font-size: 15px;
+    color: #777;
+}
+
+/* --------------------------------------------------------------------------
+   그리드 레이아웃 (4열 배치)
+   -------------------------------------------------------------------------- */
+.main-community .comm-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 개별 카드 스타일 (전체 라운드 및 시안 특유의 밑 그림자) */
+.main-community .comm-card {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); /* 부드럽고 가벼운 그림자 */
+    transition: transform 0.3s ease;
+}
+.main-community .comm-card:hover {
+    transform: translateY(-8px); /* 마우스 오버 시 가벼운 모션 효과 */
+}
+
+/* --------------------------------------------------------------------------
+   [핵심] 이미지 박스 (우측 하단 모서리만 둥글게 깎기)
+   -------------------------------------------------------------------------- */
+.main-community .comm-card .img-box {
+    width: 100%;
+    aspect-ratio: 4 / 3; /* 카드 비율에 맞는 유연한 이미지 박스 높이 고정 */
+    overflow: hidden;
+    /* 시계 방향 규칙: 좌상(0) 우상(0) 우하(45px) 좌하(0) */
+    border-radius: 0 0 45px 0; 
+}
+.main-community .comm-card .img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   하단 텍스트 및 정보 영역 (화살표 위치 고정을 위해 relative 선언)
+   -------------------------------------------------------------------------- */
+.main-community .comm-card .info {
+    padding: 30px 25px 40px 25px;
+    position: relative; /* 화살표 버튼 위치 조정을 위한 기준점 */
+}
+
+/* 아이콘 + h4 가로 배치 레이아웃 */
+.main-community .comm-card .info .tit-box {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* 아이콘과 글자 사이의 간격 */
+    margin-bottom: 12px;
+}
+
+/* 작게 들어가는 서비스 아이콘 크기 규격 지정 */
+.main-community .comm-card .info .ic {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.main-community .comm-card .info h4 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #222;
+}
+
+.main-community .comm-card .info p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    word-break: keep-all;
+    width: 85%; /* 텍스트가 화살표 버튼과 겹치지 않게 가로폭 제한 */
+}
+
+/* --------------------------------------------------------------------------
+   [핵심] 우측 하단 고정 화살표 버튼 (#FDCF72 배경색)
+   -------------------------------------------------------------------------- */
+.main-community .comm-card .arrow-btn {
+    position: absolute;
+    right: 25px;
+    bottom: 30px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+   
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: opacity 0.2s ease;
+  }
+.main-community .comm-card .arrow-btn:hover {opacity:0.7;
+
+}
+.main-community .comm-card .arrow-btn img {
+    width: 24px;              /* 작은 화살표 디자인 크기 보정 */
+    height: 24px;
+    object-fit: contain;
+}
+
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   안내 및 지도 영역 (main-location) - 1920*840 시안 완벽 대응
+   ========================================================================== */
+.main-location {
+    width: 100%;
+    max-width: 1920px;         /* 시안 최대 가로폭 규격 픽스 */
+    margin: 0 auto;            /* 대형 와이드 모니터에서 전체 중앙 정렬 */
+    background-color: #f4f5f7; /* 우측 텍스트 영역의 연한 회색 배경색 */
+}
+
+/* inner 영역 안에서 지도와 정보 텍스트 상자를 50%씩 가로로 분할 */
+.main-location .inner {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   [왼쪽] 지도 영역 스타일링
+   -------------------------------------------------------------------------- */
+.main-location .map-area {
+    width: 50%;
+    height: 650px;             /* 시안 실측 세로 높이 고정 */
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;    /* 지도가 찌그러지지 않고 박스에 가득 차도록 설정 */
+    position: relative;        /* 내부 마커(marker)의 absolute 배치를 위한 기준점 */
+}
+
+/* 시안의 주황색 병원 위치 말풍선 마커 */
+.main-location .map-area .marker {
+    position: absolute;
+    left: 45%;                 /* 시안 속 병원 위치에 맞춰 가로 배치 조정 가능 */
+    top: 75%;                  /* 시안 속 병원 위치에 맞춰 세로 배치 조정 가능 */
+    transform: translate(-50%, -100%); /* 마커의 꼬리점이 좌표 기준선에 정확히 찍히도록 보정 */
+    z-index: 5;
+}
+.main-location .map-area .marker img {
+    max-width: 260px;          /* 말풍선 마커가 화면 비율에 맞춰 예쁘게 보이도록 크기 최적화 */
+    height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   [오른쪽] 정보 텍스트 영역 스타일링
+   -------------------------------------------------------------------------- */
+.main-location .info-area {
+    width: 50%;
+    min-height: 500px;
+    padding: 20px 100px;          /* 좌우 100px 내부 여백 확보 */
+    background-color: #f4f5f7; /* 시안 특유의 부드러운 배경 회색 믹싱 */
+    box-sizing: border-box;
+    
+    /* 840px 높이 안에서 모든 텍스트 컨텐츠가 중앙에 수직 배열되도록 유도 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;   
+}
+
+/* 상단 영문 서브 타이틀 */
+.main-location .info-area .sub {
+    font-size: 26px;
+    font-weight: 800;
+    color: #F59B1A;            /* 시안의 메인 주황색 컬러 포인트 고정 */
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+/* 메인 한글 타이틀 */
+.main-location .info-area h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #444;
+    margin-bottom: 50px;       /* 타이틀과 첫 번째 진료시간 상자 간격 확대 */
+    letter-spacing: -0.5px;
+}
+
+/* --------------------------------------------------------------------------
+   정보 한 행(Row) 정렬 레이아웃 (아이콘 + 텍스트 가로 나열)
+   -------------------------------------------------------------------------- */
+.main-location .info-row {
+    display: flex;
+    align-items: flex-start;   /* 텍스트 줄바꿈이 일어나도 아이콘이 첫 줄 높이에 락인 */
+    margin-bottom: 35px;       /* 행과 행 사이의 시원시원한 간격 */
+}
+
+/* 시안의 체크 서클 / 말풍선 아이콘 상자 */
+.main-location .info-row .ic-box {
+    width: 22px;               /* 시안 속 작은 아이콘 규격 최적화 */
+    margin-right: 14px;
+    margin-top: 3px;           /* 제목(h4) 첫 글자 높이선과 중심 수평선 정렬 보정 */
+    flex-shrink: 0;            /* 부모 박스가 좁아져도 아이콘이 구겨지지 않게 잠금 */
+}
+.main-location .info-row .ic-box img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* 텍스트 내용 전체를 담는 박스 */
+.main-location .info-row .txt-box {
+    flex: 1;
+}
+
+/* 항목별 대제목 (진료시간, 오시는길) */
+.main-location .info-row .txt-box h4 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+/* 각 항목 내부의 일반 설명 본문 텍스트 */
+.main-location .info-row .txt-box p {
+    font-size: 15.5px;
+    color: #444;
+    line-height: 1.65;
+    margin-bottom: 5px;
+}
+
+/* 요일 텍스트(월~토, 일/공휴일) 가로 정렬 라인 고정 */
+.main-location .info-row .txt-box p span {
+    display: inline-block;
+    width: 110px;              /* 시안 정렬선에 맞춰 간격 확보 */
+    font-weight: 600;
+    color: #555;
+}
+
+/* 강조 포인트 안내 문구 (24시간/365일 진료!) */
+.main-location .info-row .txt-box p.point-txt {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #F59B1A;            /* 주황색 포인트 텍스트 */
+    margin-top: 8px;
+}
+
+/* 도로명 주소 강조 처리 */
+.main-location .info-row .txt-box p.addr {
+    font-size: 16px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 20px;       /* 밑의 대중교통 타이틀과 명확한 구별 여백 */
+}
+
+/* 하위 소제목 (대중교통 이용 시, 자차 이용) */
+.main-location .info-row .txt-box h5 {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #333;
+    margin-top: 18px;
+    margin-bottom: 6px;
+}
+
+/* 하위 소제목 밑의 리스트 가독성 색상 보정 */
+.main-location .info-row .txt-box p.desc {
+    color: #555;
+    font-size: 14.5px;
+}
+
+/* --------------------------------------------------------------------------
+   [맨 밑] 큰 전화번호 출력 행 전용 마감 스타일
+   -------------------------------------------------------------------------- */
+.main-location .tel-row {
+    margin-top: 5px;          /* 위 본문 블록과의 충분한 공백 생성 */
+    margin-bottom: 0;          /* 마지막 요소이므로 하단 마진 제거 */
+    align-items: center;       /* 큰 전화기 아이콘과 전화번호 세로선 완전 가운데 정렬 */
+}
+.main-location .tel-row .ic-box {
+    width: 28px;               /* 수화기 아이콘 크기 살짝 확장 */
+    margin-right: 16px;
+}
+.main-location .tel-row .txt-box .tel {
+    font-size: 30px;           /* 시안처럼 한눈에 박히도록 크고 시원하게 픽스 */
+    font-weight: 600;
+    color: #222;
+    line-height: 1;
+    letter-spacing: -0.5px;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* --- 하단 고정 스틱 퀵바 --- */
+.bottom-quick-bar {
+    width: 100%; height: 60px; background-color: #2b303e;
+    display: flex; z-index: 999; box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+}
+.bottom-quick-bar .quick-item {
+    flex: 1; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; font-size: 15px;
+}
+.bottom-quick-bar .quick-item.tel-bg { background-color: var(--bg-yellow); }
+.bottom-quick-bar .quick-item.kakao-bg { background-color: #3a3f50; }
+.bottom-quick-bar .quick-item.faq-bg { background-color: #474d61; }
+.bottom-quick-bar .sns-group { display: flex; align-items: center; gap: 15px; padding: 0 30px; background-color: #2b303e; }
+.bottom-quick-bar .sns-group img { height: 24px; }
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   하단 바로가기 바 (bottom-quick-bar) - 1920*102 규격 대응
+   ========================================================================== */
+.bottom-quick-bar {
+    width: 100%;
+    background-color: #fff; /* 전체 기본 배경 */
+    border-top: 1px solid #e9e9e9; /* 상단 미세한 구분선 추가 가능 */
+}
+
+/* 1920 규격 내부 중앙 정렬 및 4등분 그리드 셋팅 */
+.bottom-quick-bar .quick-inner {
+    display: flex;
+    width: 100%;
+    max-width: 1920px;
+    height: 102px; /* 시안 지정 높이 고정 */
+    margin: 0 auto;
+}
+
+/* 4개의 구역 공통 스타일 정의 */
+.bottom-quick-bar .quick-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25%; /* 4등분 처리 */
+    height: 100%;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+    box-sizing: border-box;
+}
+
+/* 텍스트 내용과 아이콘 사이의 간격 */
+.bottom-quick-bar .quick-item .ico {
+    margin-right: 18px;
+    height: 34px; /* 아이콘 크기 적정 수치 픽스 */
+    width: auto;
+    object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+   각 구역별 시안 색상 매칭 (배경색 및 글자색)
+   -------------------------------------------------------------------------- */
+/* 1번 방: 주황색 전화번호 */
+.bottom-quick-bar .tel-bg {
+    background-color: #F59B1A;
+    color: #ffffff;
+}
+
+/* 2번 방: 짙은 네이비 카톡상담 */
+.bottom-quick-bar .kakao-bg {
+    background-color: #2F3445;
+    color: #ffffff;
+}
+
+/* 3번 방: 청회색 FAQ */
+.bottom-quick-bar .faq-bg {
+    background-color: #465765;
+    color: #ffffff;
+}
+
+
+/* 4번 방: 흰색 SNS 그룹 */
+.bottom-quick-bar .sns-group {
+    background-color: #ffffff;
+    color: #333333;
+    justify-content: center; /* 내부 요소를 왼쪽부터 차례대로 정렬 */
+    padding-left: 0px; /* 시안 정렬선에 맞춰 좌측 여백 부여 */
+}
+
+/* "SNS" 텍스트 스타일 */
+.bottom-quick-bar .sns-group .sns-title {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    margin-right: 25px; /* 글자와 아이콘 묶음 사이의 넓은 간격 */
+    color: #303547;
+}
+
+/* 우측 소셜 아이콘 정렬 레이아웃 */
+.bottom-quick-bar .sns-group .sns-icons {
+    display: flex;
+    align-items: center;
+    gap: 50px; /* 아이콘과 아이콘 사이의 일정한 공백 자동 확보 */
+}
+
+.bottom-quick-bar .sns-group .sns-icons a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.bottom-quick-bar .sns-group .sns-icons img {
+    height: 36px; /* 시안 속 SNS 아이콘 크기 규격 최적화 */
+    width: auto;
+    object-fit: contain;
+}
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   푸터 영역 (#footer) - 1920*315 규격 완벽 대응
+   ========================================================================== */
+#footer {
+    width: 100%;
+    background-color: #303547; /* 시안 속 짙은 남회색 배경 코드 고정 */
+    box-sizing: border-box;
+}
+
+/* 1920 최대폭 및 315px 세로 높이 규격 잠금 */
+#footer .inner {
+    position: relative;        /* 좌측 메뉴 absolute 배치의 기준점 */
+    width: 100%;
+    max-width: 1920px;
+    height: 315px;
+    margin: 0 auto;
+    padding-top: 90px;         /* 상단 기본 여백 확보 */
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   좌측 상단 바로가기 메뉴 스타일
+   -------------------------------------------------------------------------- */
+#footer .f-menu {
+    position: absolute;
+    top: 60px;
+    left: 100px;               /* 시안 속 정렬선에 맞춘 좌측 여백 */
+    display: flex;
+    align-items: center;
+}
+#footer .f-menu a {
+    color: #ffffff;            /* 일반 메뉴 색상 (연회색) */
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: -0.3px;
+}
+#footer .f-menu a.privacy {
+    color: #ffffff;            /* 개인정보취급방침만 시안처럼 밝은 흰색 강조 */
+    font-weight: 600;
+}
+
+/* 문장 사이의 회색 세로 구분선 고정 */
+#footer .bar {
+    color: #555b69;            /* 너무 밝지 않은 은은한 구분선 색상 */
+    font-size: 11px;
+    margin: 0 14px;
+    font-weight: normal;
+}
+
+/* --------------------------------------------------------------------------
+   중앙 정렬 레이아웃 (로고 + 주소 텍스트 그룹)
+   -------------------------------------------------------------------------- */
+#footer .f-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;       /* 가로 축 완전 정중앙 정렬 */
+    text-align: center;
+}
+
+/* 하단 로고 여백 */
+#footer .f-logo {
+    margin-bottom: 25px;       /* 로고와 주소 사이의 세로 공백 */
+}
+#footer .f-logo img {
+    height: 48px;              /* 시안 비율에 맞춘 로고 높이 제한 */
+    width: auto;
+    object-fit: contain;
+}
+
+/* 주소 및 사업자 정보 텍스트 */
+#footer .f-info p {
+    color: #ffffff;            /* 주소 텍스트는 밝은 흰색 */
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;          /* 줄간격 조정 */
+    margin: 0 0 4px 0;         /* 텍스트 행간 마진 최적화 */
+    letter-spacing: -0.3px;
+}
+
+/* 맨 밑 카피라이트 문구 전용 스타일 */
+#footer .f-info p.copy {
+    color: #6d7381;            /* 카피라이트는 눈에 덜 띄는 딤드 처리 */
+    font-size: 12.5px;
+    font-weight: 500;
+    margin-top: 24px;          /* 위 정보 주소창과의 확실한 공간 분리 */
+    letter-spacing: 0px;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   반응형 웹 미디어쿼리 분기점 제어 (태블릿 & 모바일 해상도 맞춤 대응)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    section { padding: 60px 0; }
+    .main-doctor .inner { flex-direction: column; text-align: center; gap: 40px; }
+    .main-doctor .doc-img { text-align: center; order: -1; }
+    .main-specialities .special-grid { grid-template-columns: 1fr; }
+    .main-community .comm-grid { grid-template-columns: repeat(2, 1fr); }
+    .main-location .inner { flex-direction: column; gap: 40px; }
+    .main-location .map-area{width: 100%;}
+    .main-location .info-area{width: 100%;}
+    #footer .inner { flex-direction: column; gap: 20px; text-align: center; }
+}
+
+@media (max-width: 768px) {
+    /* 모바일 헤더 햄버거 메뉴 토글용 구조 변경 */
+    #header .header-btn { display: none; }
+    .m-gnb-trigger {
+        display: flex; flex-direction: column; justify-content: space-between; width: 24px; height: 18px;
+    }
+    .m-gnb-trigger span { display: block; width: 100%; height: 2px; background: var(--main-color); transition: 0.3s; }
+    
+    /* 모바일 사이드 내비게이션 */
+    .gnb {
+        position: fixed; top: 90px; right: -100%; width: 270px; height: calc(100vh - 90px);
+        background: #fff; box-shadow: -4px 0 10px rgba(0,0,0,0.05); transition: 0.4s ease; padding: 20px; overflow-y: auto;
+    }
+    .gnb.open { right: 0; }
+    .gnb > ul { flex-direction: column; gap: 0; }
+    .gnb > ul > li { height: auto; line-height: normal; border-bottom: 1px solid #f0f0f0; padding: 15px 0; }
+    .gnb .depth2 {
+        position: relative; top: 0; left: 0; transform: none; width: 100%; box-shadow: none; padding: 10px 0 0; display: none;
+    }
+    .gnb .depth2 li a { text-align: left; padding: 8px 15px; }
+
+    .main-visual { height: 460px; }
+    .main-visual .visual-txt h2 { font-size: 28px; }
+    .main-visual .visual-txt p { font-size: 16px; }
+    
+    .main-pet-center .center-cards { flex-direction: column; }
+    .main-community .comm-grid { grid-template-columns: 1fr; }
+    
+    .bottom-quick-bar .quick-item { font-size: 13px; }
+    .bottom-quick-bar .sns-group { display: none; } /* 모바일 가독성 확보용 */
+}
